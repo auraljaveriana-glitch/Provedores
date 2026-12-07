@@ -1219,6 +1219,23 @@
     document.getElementById('pj-status').value = p ? (p.status||'todo') : 'todo';
     document.getElementById('pj-priority').value = p ? (p.priority||'') : '';
     document.getElementById('pj-link').value = p ? (p.link_url||'') : '';
+    document.getElementById('pj-objective-goal').value = p ? (p.objective_goal||'') : '';
+    document.getElementById('pj-objective-action').value = p ? (p.objective_action||'') : '';
+    document.getElementById('pj-audience').value = p ? (p.target_audience||'') : '';
+    document.getElementById('pj-tone').value = p ? (p.tone||'') : '';
+    document.getElementById('pj-format').value = p ? (p.piece_format||'') : '';
+    document.getElementById('pj-quantity').value = p ? (p.piece_quantity||'') : '';
+    document.getElementById('pj-location').value = p ? (p.piece_location||'') : '';
+    document.getElementById('pj-message').value = p ? (p.main_message||'') : '';
+    document.getElementById('pj-secondary-texts').value = p ? (p.secondary_texts||'') : '';
+    document.getElementById('pj-cta').value = p ? (p.cta_text||'') : '';
+    document.getElementById('pj-contact').value = p ? (p.contact_info||'') : '';
+    document.getElementById('pj-legal').value = p ? (p.legal_notes||'') : '';
+    document.getElementById('pj-texts-link').value = p ? (p.final_texts_link||'') : '';
+    document.getElementById('pj-ref-like').value = p ? (p.references_like||'') : '';
+    document.getElementById('pj-ref-avoid').value = p ? (p.references_avoid||'') : '';
+    document.getElementById('pj-delivery-formats').value = p ? (p.delivery_formats||'') : '';
+    document.getElementById('pj-delivery-version').value = p ? (p.delivery_version||'') : '';
     currentProjectReferenceFilePath = p ? (p.reference_file_path||null) : null;
     currentProjectReferenceFileName = p ? (p.reference_file_name||null) : null;
     document.getElementById('pj-reference-file').value = '';
@@ -1350,7 +1367,24 @@
       status: document.getElementById('pj-status').value,
       priority: document.getElementById('pj-priority').value || null,
       link_url: document.getElementById('pj-link').value.trim(),
-      notes: document.getElementById('pj-notes').value.trim()
+      notes: document.getElementById('pj-notes').value.trim(),
+      objective_goal: orNull(document.getElementById('pj-objective-goal').value.trim()),
+      objective_action: orNull(document.getElementById('pj-objective-action').value.trim()),
+      target_audience: orNull(document.getElementById('pj-audience').value.trim()),
+      tone: orNull(document.getElementById('pj-tone').value.trim()),
+      piece_format: orNull(document.getElementById('pj-format').value.trim()),
+      piece_quantity: orNull(document.getElementById('pj-quantity').value.trim()),
+      piece_location: orNull(document.getElementById('pj-location').value.trim()),
+      main_message: orNull(document.getElementById('pj-message').value.trim()),
+      secondary_texts: orNull(document.getElementById('pj-secondary-texts').value.trim()),
+      cta_text: orNull(document.getElementById('pj-cta').value.trim()),
+      contact_info: orNull(document.getElementById('pj-contact').value.trim()),
+      legal_notes: orNull(document.getElementById('pj-legal').value.trim()),
+      final_texts_link: orNull(document.getElementById('pj-texts-link').value.trim()),
+      references_like: orNull(document.getElementById('pj-ref-like').value.trim()),
+      references_avoid: orNull(document.getElementById('pj-ref-avoid').value.trim()),
+      delivery_formats: orNull(document.getElementById('pj-delivery-formats').value.trim()),
+      delivery_version: orNull(document.getElementById('pj-delivery-version').value.trim())
     };
     Object.assign(data, meta(!id));
     if(!data.name) return;

@@ -44,10 +44,21 @@
   var minDate = toISO(addBusinessDays(new Date(), 2));
   var REQUEST_FILES_BUCKET = "proyectos-archivos";
 
+  function orNull(v){ return v ? v : null; }
+
+  // La sección "7. Entrega" (formato de archivo, CMYK/sangrado) solo aplica
+  // a piezas de diseño/impresión — para video no tiene sentido, así que se
+  // esconde cuando se elige "Video".
+  function syncDeliverySection(){
+    var kind = document.querySelector('input[name="rq-kind"]:checked').value;
+    document.getElementById('rq-delivery-section').hidden = (kind !== 'diseno');
+  }
+
   document.querySelectorAll('input[name="rq-kind"]').forEach(function(radio){
     function sync(){
       document.getElementById('rt-label-diseno').classList.toggle('active', document.querySelector('input[name="rq-kind"][value="diseno"]').checked);
       document.getElementById('rt-label-video').classList.toggle('active', document.querySelector('input[name="rq-kind"][value="video"]').checked);
+      syncDeliverySection();
     }
     radio.addEventListener('change', sync);
     sync();
@@ -72,6 +83,10 @@
     }
 
     var dueDate = (wanted && wanted > minDate) ? wanted : minDate;
+    var priority = document.querySelector('input[name="rq-priority"]:checked');
+    var tone = document.querySelector('input[name="rq-tone"]:checked');
+    var deliveryFormats = Array.prototype.slice.call(document.querySelectorAll('.rq-delivery-format:checked')).map(function(el){ return el.value; });
+    var deliveryVersions = Array.prototype.slice.call(document.querySelectorAll('.rq-delivery-version:checked')).map(function(el){ return el.value; });
 
     var data = {
       kind: kind,
@@ -81,7 +96,25 @@
       due_date: dueDate,
       requested_by: name,
       requested_area: area,
-      source: 'solicitud'
+      source: 'solicitud',
+      priority: priority ? priority.value : null,
+      objective_goal: orNull(document.getElementById('rq-objective-goal').value.trim()),
+      objective_action: orNull(document.getElementById('rq-objective-action').value.trim()),
+      target_audience: orNull(document.getElementById('rq-audience').value.trim()),
+      tone: tone ? tone.value : null,
+      piece_format: orNull(document.getElementById('rq-format').value.trim()),
+      piece_quantity: orNull(document.getElementById('rq-quantity').value.trim()),
+      piece_location: orNull(document.getElementById('rq-location').value.trim()),
+      main_message: orNull(document.getElementById('rq-message').value.trim()),
+      secondary_texts: orNull(document.getElementById('rq-secondary-texts').value.trim()),
+      cta_text: orNull(document.getElementById('rq-cta').value.trim()),
+      contact_info: orNull(document.getElementById('rq-contact').value.trim()),
+      legal_notes: orNull(document.getElementById('rq-legal').value.trim()),
+      final_texts_link: orNull(document.getElementById('rq-texts-link').value.trim()),
+      references_like: orNull(document.getElementById('rq-ref-like').value.trim()),
+      references_avoid: orNull(document.getElementById('rq-ref-avoid').value.trim()),
+      delivery_formats: deliveryFormats.length ? deliveryFormats.join(', ') : null,
+      delivery_version: deliveryVersions.length ? deliveryVersions.join(', ') : null
     };
 
     var btn = document.getElementById('req-submit');
@@ -133,5 +166,6 @@
     document.querySelectorAll('input[name="rq-kind"]').forEach(function(r){ if(r.value==='diseno') r.checked = true; });
     document.getElementById('rt-label-diseno').classList.add('active');
     document.getElementById('rt-label-video').classList.remove('active');
+    syncDeliverySection();
   });
 })();

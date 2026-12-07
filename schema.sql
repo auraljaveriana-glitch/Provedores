@@ -463,3 +463,24 @@ set status_history = jsonb_build_array(
   jsonb_build_object('status', status, 'at', to_char(created_at at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'))
 )
 where status_history is null or status_history = '[]'::jsonb;
+
+-- ---------- FASE 7: preguntas del "Brief de diseño" en la solicitud
+-- (objetivo, público, pieza, contenido, referencias y entrega) — todas
+-- opcionales salvo las que ya existían. ----------
+alter table public.creative_projects add column if not exists objective_goal text;
+alter table public.creative_projects add column if not exists objective_action text;
+alter table public.creative_projects add column if not exists target_audience text;
+alter table public.creative_projects add column if not exists tone text;
+alter table public.creative_projects add column if not exists piece_format text;
+alter table public.creative_projects add column if not exists piece_location text;
+alter table public.creative_projects add column if not exists piece_quantity text;
+alter table public.creative_projects add column if not exists main_message text;
+alter table public.creative_projects add column if not exists secondary_texts text;
+alter table public.creative_projects add column if not exists cta_text text;
+alter table public.creative_projects add column if not exists contact_info text;
+alter table public.creative_projects add column if not exists legal_notes text;
+alter table public.creative_projects add column if not exists final_texts_link text;
+alter table public.creative_projects add column if not exists references_like text;
+alter table public.creative_projects add column if not exists references_avoid text;
+alter table public.creative_projects add column if not exists delivery_formats text;
+alter table public.creative_projects add column if not exists delivery_version text;

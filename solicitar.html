@@ -28,22 +28,93 @@
           <label id="rt-label-video"><input type="radio" name="rq-kind" value="video"> 🎬 Video</label>
         </div>
       </div>
+
+      <div class="field-divider">1. Datos generales</div>
       <div class="row2">
         <div class="field"><label>Tu nombre *</label><input type="text" id="rq-name" required></div>
         <div class="field"><label>Sede / área *</label><input type="text" id="rq-area" required placeholder="Ej: Sede Chapinero, Contabilidad…"></div>
       </div>
-      <div class="field"><label>Título de la pieza *</label><input type="text" id="rq-title" required placeholder="Ej: Pendón promoción audífonos noviembre"></div>
-      <div class="field"><label>Describe qué necesitas *</label><textarea id="rq-desc" required placeholder="Tamaño, texto que debe llevar, para qué es, referencias…"></textarea></div>
-      <div class="field">
-        <label>¿Tienes una muestra o referencia? (opcional)</label>
-        <input type="file" id="rq-file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/*">
-        <span class="hint">Puedes adjuntar una imagen o PDF de referencia si tienes alguna.</span>
-      </div>
+      <div class="field"><label>Nombre del proyecto o campaña *</label><input type="text" id="rq-title" required placeholder="Ej: Pendón promoción audífonos noviembre"></div>
       <div class="field">
         <label>¿Para qué fecha la necesitas? (opcional)</label>
         <input type="date" id="rq-date">
         <span class="hint">Si no la necesitas para una fecha exacta, déjalo vacío y te daremos la fecha estimada mínima.</span>
       </div>
+      <div class="field">
+        <label>Prioridad (opcional)</label>
+        <div class="choice-group">
+          <label class="choice-pill"><input type="radio" name="rq-priority" value="alta"> Alta</label>
+          <label class="choice-pill"><input type="radio" name="rq-priority" value="media"> Media</label>
+          <label class="choice-pill"><input type="radio" name="rq-priority" value="baja"> Baja</label>
+        </div>
+      </div>
+
+      <div class="field-divider">2. Objetivo</div>
+      <div class="field"><label>Describe qué necesitas *</label><textarea id="rq-desc" required placeholder="Tamaño, texto que debe llevar, para qué es, referencias…"></textarea></div>
+      <div class="field"><label>¿Qué se quiere lograr con esta pieza? (opcional)</label><textarea id="rq-objective-goal" placeholder="Vender, informar, convocar, posicionar marca…"></textarea></div>
+      <div class="field"><label>¿Qué acción debe hacer quien la vea? (opcional)</label><textarea id="rq-objective-action" placeholder="Comprar, escribir, inscribirse… sé específico, una meta medible"></textarea></div>
+
+      <div class="field-divider">3. Público objetivo</div>
+      <div class="field"><label>¿A quién va dirigida? (opcional)</label><textarea id="rq-audience" placeholder="Edad, perfil, intereses…"></textarea></div>
+      <div class="field">
+        <label>Tono de comunicación (opcional)</label>
+        <div class="choice-group">
+          <label class="choice-pill"><input type="radio" name="rq-tone" value="Formal"> Formal</label>
+          <label class="choice-pill"><input type="radio" name="rq-tone" value="Cercano"> Cercano</label>
+          <label class="choice-pill"><input type="radio" name="rq-tone" value="Divertido"> Divertido</label>
+          <label class="choice-pill"><input type="radio" name="rq-tone" value="Institucional"> Institucional</label>
+          <label class="choice-pill"><input type="radio" name="rq-tone" value="Otro"> Otro</label>
+        </div>
+      </div>
+
+      <div class="field-divider">4. Pieza requerida</div>
+      <div class="row2">
+        <div class="field"><label>Formato / medidas (opcional)</label><input type="text" id="rq-format" placeholder="Ej: Post 1080x1350, pendón 1x2m…"></div>
+        <div class="field"><label>Cantidad (opcional)</label><input type="text" id="rq-quantity" placeholder="Ej: 1, 3 historias…"></div>
+      </div>
+      <div class="field"><label>¿Dónde se usará? (opcional)</label><input type="text" id="rq-location" placeholder="Ej: Instagram feed, vitrina sede Chapinero…"></div>
+
+      <div class="field-divider">5. Contenido</div>
+      <div class="field"><label>Título o mensaje principal (opcional)</label><input type="text" id="rq-message"></div>
+      <div class="field"><label>Textos secundarios (opcional)</label><textarea id="rq-secondary-texts"></textarea></div>
+      <div class="row2">
+        <div class="field"><label>Llamado a la acción / CTA (opcional)</label><input type="text" id="rq-cta" placeholder="Ej: Agenda tu cita"></div>
+        <div class="field"><label>Contacto: redes, web, WhatsApp, QR (opcional)</label><input type="text" id="rq-contact"></div>
+      </div>
+      <div class="field"><label>Fechas, precios, condiciones o legales obligatorios (opcional)</label><textarea id="rq-legal"></textarea></div>
+      <div class="field"><label>¿Dónde están los textos finales? (link, o indica que los adjuntas) (opcional)</label><input type="text" id="rq-texts-link"></div>
+
+      <div class="field-divider">6. Referencias</div>
+      <div class="field">
+        <label>¿Tienes una muestra o referencia? (opcional)</label>
+        <input type="file" id="rq-file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/*">
+        <span class="hint">Puedes adjuntar una imagen o PDF de referencia si tienes alguna.</span>
+      </div>
+      <div class="field"><label>Ejemplos que te gustan (links o descripción) y por qué (opcional)</label><textarea id="rq-ref-like"></textarea></div>
+      <div class="field"><label>Lo que NO quieres (colores, estilos, elementos) (opcional)</label><textarea id="rq-ref-avoid"></textarea></div>
+
+      <div id="rq-delivery-section">
+        <div class="field-divider">7. Entrega</div>
+        <div class="field">
+          <label>Formato de archivo que necesitas (opcional)</label>
+          <div class="choice-group">
+            <label class="choice-pill"><input type="checkbox" class="rq-delivery-format" value="JPG"> JPG</label>
+            <label class="choice-pill"><input type="checkbox" class="rq-delivery-format" value="PNG"> PNG</label>
+            <label class="choice-pill"><input type="checkbox" class="rq-delivery-format" value="PDF"> PDF</label>
+            <label class="choice-pill"><input type="checkbox" class="rq-delivery-format" value="Editable (AI / PSD / Figma)"> Editable (AI / PSD / Figma)</label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Versión (opcional)</label>
+          <div class="choice-group">
+            <label class="choice-pill"><input type="checkbox" class="rq-delivery-version" value="RGB (pantalla)"> RGB (pantalla)</label>
+            <label class="choice-pill"><input type="checkbox" class="rq-delivery-version" value="CMYK (impresión)"> CMYK (impresión)</label>
+            <label class="choice-pill"><input type="checkbox" class="rq-delivery-version" value="Con sangrado"> Con sangrado</label>
+            <label class="choice-pill"><input type="checkbox" class="rq-delivery-version" value="Sin sangrado"> Sin sangrado</label>
+          </div>
+        </div>
+      </div>
+
       <p class="request-error" id="req-error" hidden></p>
       <div class="dlg-actions" style="margin-top:0;">
         <button type="submit" class="btn-primary" id="req-submit" style="width:100%;">Enviar solicitud</button>

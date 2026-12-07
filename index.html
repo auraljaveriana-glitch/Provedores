@@ -39,7 +39,7 @@
   <div class="shell">
     <nav class="sidebar" id="sidebar">
       <div class="sidebar-brand">
-        <span class="logo-chip"><img class="brand-logo" src="aural-logo.png" alt="Aural"></span>
+        <span class="logo-chip"><img class="brand-logo" src="aural-logo-white.png" alt="Aural"></span>
         <div class="brand-text">
           <span class="brand-title">Marketing</span>
           <span class="brand-sub">Aural</span>
@@ -399,6 +399,46 @@
       </div>
     </div>
     <div class="field"><label>Enlace (Canva, Drive, Frame.io, etc.)</label><input type="url" id="pj-link" placeholder="https://…"></div>
+
+    <details class="pj-brief-details">
+      <summary>📋 Ver / editar el brief completo de la solicitud</summary>
+
+      <div class="field-divider">Objetivo</div>
+      <div class="field"><label>¿Qué se quiere lograr con esta pieza?</label><textarea id="pj-objective-goal"></textarea></div>
+      <div class="field"><label>¿Qué acción debe hacer quien la vea?</label><textarea id="pj-objective-action"></textarea></div>
+
+      <div class="field-divider">Público objetivo</div>
+      <div class="field"><label>¿A quién va dirigida?</label><textarea id="pj-audience"></textarea></div>
+      <div class="field"><label>Tono de comunicación</label><input type="text" id="pj-tone" placeholder="Formal, Cercano, Divertido, Institucional…"></div>
+
+      <div class="field-divider">Pieza requerida</div>
+      <div class="row2">
+        <div class="field"><label>Formato / medidas</label><input type="text" id="pj-format"></div>
+        <div class="field"><label>Cantidad</label><input type="text" id="pj-quantity"></div>
+      </div>
+      <div class="field"><label>¿Dónde se usará?</label><input type="text" id="pj-location"></div>
+
+      <div class="field-divider">Contenido</div>
+      <div class="field"><label>Título o mensaje principal</label><input type="text" id="pj-message"></div>
+      <div class="field"><label>Textos secundarios</label><textarea id="pj-secondary-texts"></textarea></div>
+      <div class="row2">
+        <div class="field"><label>Llamado a la acción / CTA</label><input type="text" id="pj-cta"></div>
+        <div class="field"><label>Contacto: redes, web, WhatsApp, QR</label><input type="text" id="pj-contact"></div>
+      </div>
+      <div class="field"><label>Fechas, precios, condiciones o legales obligatorios</label><textarea id="pj-legal"></textarea></div>
+      <div class="field"><label>Textos finales (link o archivo)</label><input type="text" id="pj-texts-link"></div>
+
+      <div class="field-divider">Referencias</div>
+      <div class="field"><label>Ejemplos que le gustan y por qué</label><textarea id="pj-ref-like"></textarea></div>
+      <div class="field"><label>Lo que NO quiere (colores, estilos, elementos)</label><textarea id="pj-ref-avoid"></textarea></div>
+
+      <div class="field-divider">Entrega</div>
+      <div class="row2">
+        <div class="field"><label>Formato de archivo</label><input type="text" id="pj-delivery-formats" placeholder="JPG, PNG, PDF, Editable…"></div>
+        <div class="field"><label>Versión</label><input type="text" id="pj-delivery-version" placeholder="RGB, CMYK, con/sin sangrado…"></div>
+      </div>
+    </details>
+
     <div class="field">
       <label>Archivo de referencia / muestra (opcional)</label>
       <div style="display:flex;gap:8px;align-items:center;">

@@ -143,6 +143,8 @@ El botón "Inventario" del menú lateral abre en una pestaña nueva tu app de in
 ### Solicitar pieza — enlace público para toda la empresa
 [`solicitar.html`](solicitar.html) es una página aparte, **sin inicio de sesión**, para que cualquier persona de Aural pida una pieza de diseño o un video. El enlace es la dirección del sitio + `/solicitar.html` (ej. `https://tu-sitio.netlify.app/solicitar.html`) — lo puedes copiar con el botón "🔗 Copiar enlace para solicitudes" que está arriba del tablero de Proyectos de diseño o de video, y compartirlo por donde quieras (correo, WhatsApp, intranet).
 
+El formulario sigue la estructura de un brief de diseño completo, organizado en secciones (1. Datos generales, 2. Objetivo, 3. Público objetivo, 4. Pieza requerida, 5. Contenido, 6. Referencias y, solo para diseño, 7. Entrega). Lo único obligatorio sigue siendo lo de siempre — tipo de pieza, nombre, sede/área, nombre del proyecto y la descripción — todo lo demás (objetivo, público, tono, formato/medidas, textos, CTA, referencias, formato de entrega, etc.) es opcional, para que quien tenga prisa pueda enviar rápido y quien quiera dar más contexto lo pueda hacer en el mismo formulario. Si elige "Video", la sección 7 (que habla de JPG/PNG/CMYK/sangrado) se esconde porque no aplica.
+
 Quien llena el formulario pone su nombre, sede/área, qué necesita, una descripción, —si quiere— un archivo de muestra o referencia (imagen o PDF) y —si quiere— la fecha en que la necesita. Al enviarlo:
 - Siempre se le avisa que la **entrega puede tardar hasta 2 días hábiles**; si no pide una fecha puntual, se le muestra esa fecha estimada (hoy + 2 días hábiles, sin contar sábados y domingos).
 - La solicitud cae automáticamente como una tarjeta nueva en la columna "Por hacer" del tablero de **Proyectos de diseño** o de **Proyectos de video**, según lo que haya marcado, con una etiqueta "📩 Solicitud" y sin responsable asignado. Si adjuntó un archivo de muestra, queda guardado en la tarjeta como "Archivo de referencia".
@@ -151,11 +153,13 @@ Quien llena el formulario pone su nombre, sede/área, qué necesita, una descrip
 
 Cada registro queda marcado con el correo de quién lo creó y quién lo editó por última vez (las solicitudes públicas, al no tener usuario, quedan marcadas con el nombre que la persona escribió en el formulario).
 
+Todo lo que la persona llenó en el brief (objetivo, público, tono, formato, contenido, referencias, entrega…) queda guardado en la tarjeta y se puede ver — y editar si hace falta ajustarlo — abriendo "Editar proyecto" y desplegando "📋 Ver / editar el brief completo de la solicitud", que viene plegado por defecto para no alargar el formulario de edición cuando no se necesita.
+
 ## Si ya tenías el sitio funcionando (actualización a "Aural Marketing")
 
 Esta versión agrega todo el panel de Marketing (proyectos, contenidos, calendario, banco de imágenes, formulario público de solicitudes) sin tocar lo que ya tenías en Proveedores & cotizaciones. Para que funcione con los datos que ya tienes en Supabase:
 
 1. Entra a Supabase → **SQL Editor** → **New query**.
-2. Pega **todo** el contenido de [`schema.sql`](schema.sql) (el archivo completo, no solo un bloque) y dale **Run**. Está hecho para poder correrse entero las veces que sea necesario: no borra ni cambia nada de lo que ya tenías, solo crea las tablas, columnas (incluida `status_history`, para medir tiempos), los buckets (incluido `proyectos-archivos`, para los archivos de referencia y de arte final) y las políticas nuevas si no existen.
+2. Pega **todo** el contenido de [`schema.sql`](schema.sql) (el archivo completo, no solo un bloque) y dale **Run**. Está hecho para poder correrse entero las veces que sea necesario: no borra ni cambia nada de lo que ya tenías, solo crea las tablas, columnas (incluida `status_history` para medir tiempos, y las del brief completo de diseño: objetivo, público, pieza, contenido, referencias y entrega), los buckets (incluido `proyectos-archivos`, para los archivos de referencia y de arte final) y las políticas nuevas si no existen.
 3. Reemplaza en tu repositorio de GitHub (o arrástralos de nuevo si lo subiste así) los archivos `index.html`, `app.js`, `styles.css`, `README.md` y `schema.sql` por los nuevos, y agrega los dos archivos nuevos `solicitar.html` y `solicitar.js`. `supabase-config.js` y `aural-logo.png` no cambiaron.
 4. **No te saltes este paso:** esta versión agrega roles y permisos (ver "Asignar el rol de cada cuenta" arriba). Hasta que le pongas un rol a cada cuenta que ya existía — incluida la tuya — nadie va a poder usar el panel, solo verán el aviso de que falta asignarles un rol.
