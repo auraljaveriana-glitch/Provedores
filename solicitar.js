@@ -41,7 +41,13 @@
     return d.toLocaleDateString('es-CO', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
   }
 
-  var minDate = toISO(addBusinessDays(new Date(), 2));
+  // El mínimo de días hábiles depende del tipo de solicitud: una pieza de
+  // video toma más tiempo de producción/edición que una de diseño.
+  var MIN_BUSINESS_DAYS = { diseno: 2, video: 5 };
+  var minDateByKind = {
+    diseno: toISO(addBusinessDays(new Date(), MIN_BUSINESS_DAYS.diseno)),
+    video: toISO(addBusinessDays(new Date(), MIN_BUSINESS_DAYS.video))
+  };
   var REQUEST_FILES_BUCKET = "proyectos-archivos";
 
   function orNull(v){ return v ? v : null; }
@@ -54,11 +60,21 @@
     document.getElementById('rq-delivery-section').hidden = (kind !== 'diseno');
   }
 
+  // El aviso de tiempo de entrega (arriba del formulario) cambia según si
+  // se eligió Diseño (2 días hábiles) o Video (5 días hábiles).
+  function syncEtaNote(){
+    var kind = document.querySelector('input[name="rq-kind"]:checked').value;
+    var days = MIN_BUSINESS_DAYS[kind];
+    var noteEl = document.getElementById('req-note-days');
+    if(noteEl) noteEl.textContent = days + (days === 1 ? ' día hábil' : ' días hábiles');
+  }
+
   document.querySelectorAll('input[name="rq-kind"]').forEach(function(radio){
     function sync(){
       document.getElementById('rt-label-diseno').classList.toggle('active', document.querySelector('input[name="rq-kind"][value="diseno"]').checked);
       document.getElementById('rt-label-video').classList.toggle('active', document.querySelector('input[name="rq-kind"][value="video"]').checked);
       syncDeliverySection();
+      syncEtaNote();
     }
     radio.addEventListener('change', sync);
     sync();
@@ -82,6 +98,7 @@
       return;
     }
 
+    var minDate = minDateByKind[kind] || minDateByKind.diseno;
     var dueDate = (wanted && wanted > minDate) ? wanted : minDate;
     var priority = document.querySelector('input[name="rq-priority"]:checked');
     var tone = document.querySelector('input[name="rq-tone"]:checked');
@@ -167,5 +184,6 @@
     document.getElementById('rt-label-diseno').classList.add('active');
     document.getElementById('rt-label-video').classList.remove('active');
     syncDeliverySection();
+    syncEtaNote();
   });
 })();
