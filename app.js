@@ -1228,7 +1228,6 @@
     document.getElementById('pj-location').value = p ? (p.piece_location||'') : '';
     document.getElementById('pj-message').value = p ? (p.main_message||'') : '';
     document.getElementById('pj-secondary-texts').value = p ? (p.secondary_texts||'') : '';
-    document.getElementById('pj-cta').value = p ? (p.cta_text||'') : '';
     document.getElementById('pj-contact').value = p ? (p.contact_info||'') : '';
     document.getElementById('pj-legal').value = p ? (p.legal_notes||'') : '';
     document.getElementById('pj-texts-link').value = p ? (p.final_texts_link||'') : '';
@@ -1377,7 +1376,6 @@
       piece_location: orNull(document.getElementById('pj-location').value.trim()),
       main_message: orNull(document.getElementById('pj-message').value.trim()),
       secondary_texts: orNull(document.getElementById('pj-secondary-texts').value.trim()),
-      cta_text: orNull(document.getElementById('pj-cta').value.trim()),
       contact_info: orNull(document.getElementById('pj-contact').value.trim()),
       legal_notes: orNull(document.getElementById('pj-legal').value.trim()),
       final_texts_link: orNull(document.getElementById('pj-texts-link').value.trim()),

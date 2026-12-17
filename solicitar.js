@@ -124,7 +124,6 @@
       piece_location: orNull(document.getElementById('rq-location').value.trim()),
       main_message: orNull(document.getElementById('rq-message').value.trim()),
       secondary_texts: orNull(document.getElementById('rq-secondary-texts').value.trim()),
-      cta_text: orNull(document.getElementById('rq-cta').value.trim()),
       contact_info: orNull(document.getElementById('rq-contact').value.trim()),
       legal_notes: orNull(document.getElementById('rq-legal').value.trim()),
       final_texts_link: orNull(document.getElementById('rq-texts-link').value.trim()),
